@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="分类汇总">
+    <title>分类汇总工具</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部标签导航 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="input">输入</button>
+            <button class="tab-btn" data-tab="category">分类配置</button>
+            <button class="tab-btn" data-tab="history">历史记录</button>
+        </div>
+
+        <!-- 输入页面 -->
+        <div id="input-tab" class="tab-content active">
+            <div class="input-section">
+                <h3>输入商品</h3>
+                <div class="input-help">
+                    <p>格式：商品名 数量 (多个数量用+连接)</p>
+                    <p>例如：长茄子 10+20</p>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="item-name" placeholder="商品名称" autocomplete="off">
+                    <input type="text" id="item-quantity" placeholder="数量(如:10+20)" autocomplete="off">
+                    <button id="add-item-btn" class="btn btn-primary">添加</button>
+                </div>
+                <div class="quick-input">
+                    <textarea id="batch-input" placeholder="批量输入，每行一个商品&#10;格式：商品名 数量&#10;例如：&#10;长茄子 10+20&#10;圆茄子 5+5&#10;黄瓜 6+2"></textarea>
+                    <button id="batch-add-btn" class="btn btn-secondary">批量添加</button>
+                </div>
+            </div>
+
+            <div class="current-items">
+                <div class="section-header">
+                    <h3>已输入商品</h3>
+                    <button id="clear-items-btn" class="btn btn-danger btn-small">清空</button>
+                </div>
+                <div id="items-list"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="calculate-btn" class="btn btn-primary btn-large">分类汇总</button>
+            </div>
+
+            <div id="result-section" class="result-section" style="display: none;">
+                <div class="section-header">
+                    <h3>汇总结果</h3>
+                    <button id="save-result-btn" class="btn btn-secondary btn-small">保存记录</button>
+                </div>
+                <div id="result-content"></div>
+            </div>
+        </div>
+
+        <!-- 分类配置页面 -->
+        <div id="category-tab" class="tab-content">
+            <div class="category-config">
+                <div class="section-header">
+                    <h3>分类配置</h3>
+                    <button id="add-category-btn" class="btn btn-primary btn-small">新增分类</button>
+                </div>
+                <div id="category-list"></div>
+            </div>
+        </div>
+
+        <!-- 历史记录页面 -->
+        <div id="history-tab" class="tab-content">
+            <div class="history-section">
+                <div class="section-header">
+                    <h3>历史记录</h3>
+                    <button id="clear-history-btn" class="btn btn-danger btn-small">清空历史</button>
+                </div>
+                <div id="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加分类弹窗 -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">新增分类</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>分类名称</label>
+                    <input type="text" id="category-name" placeholder="如：茄子类">
+                </div>
+                <div class="form-group">
+                    <label>包含商品（用逗号分隔）</label>
+                    <input type="text" id="category-items" placeholder="如：长茄子,圆茄子,紫茄子">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-category-btn" class="btn btn-primary">保存</button>
+                <button class="btn btn-secondary modal-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
